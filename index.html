@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StuddyBuddy — Turn the "Huh?" into "Aha!"</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230b1533'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cline x1='34' y1='32' x2='34' y2='48' stroke='%2322d3ee' stroke-width='4'/%3E%3Ccircle cx='34' cy='28' r='5' fill='%2322d3ee'/%3E%3Cline x1='86' y1='32' x2='86' y2='48' stroke='%2322d3ee' stroke-width='4'/%3E%3Ccircle cx='86' cy='28' r='5' fill='%2322d3ee'/%3E%3Cpolygon points='60,16 86,27 60,38 34,27' fill='url(%23g)'/%3E%3Crect x='36' y='44' width='48' height='34' rx='16' fill='%23cffafe'/%3E%3Crect x='42' y='50' width='36' height='22' rx='10' fill='%230b1533'/%3E%3Ccircle cx='51' cy='61' r='5' fill='%2322d3ee'/%3E%3Ccircle cx='69' cy='61' r='5' fill='%2322d3ee'/%3E%3Cpath d='M57 65 Q60 68 63 65' stroke='%2322d3ee' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M26 78 L60 86 L94 78 L90 100 L60 108 L30 100 Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .brand-navy { background-color: #0b1533; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark-scroll::-webkit-scrollbar { width: 5px; }
+    .dark-scroll::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+
+    /* Rich Markdown & Math Styling */
+    .rich-content h1 { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 1rem; margin-bottom: 0.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+    .rich-content h2 { font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-top: 1rem; margin-bottom: 0.4rem; }
+    .rich-content h3 { font-size: 0.92rem; font-weight: 700; color: #0e7490; margin-top: 0.75rem; margin-bottom: 0.3rem; }
+    .rich-content p { margin-bottom: 0.6rem; line-height: 1.65; }
+    .rich-content ul { list-style-type: disc; padding-left: 1.4rem; margin-bottom: 0.65rem; }
+    .rich-content ol { list-style-type: decimal; padding-left: 1.4rem; margin-bottom: 0.65rem; }
+    .rich-content li { margin-bottom: 0.3rem; line-height: 1.6; }
+    .rich-content strong { font-weight: 700; color: #0f172a; }
+    .rich-content hr { border: 0; border-top: 1px solid #e2e8f0; margin: 0.9rem 0; }
+    .rich-content table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.75rem; }
+    .rich-content th, .rich-content td { border: 1px solid #cbd5e1; padding: 0.45rem 0.65rem; text-align: left; }
+    .rich-content th { background-color: #f1f5f9; font-weight: 700; }
+    .rich-content code { background-color: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.75rem; }
+    .rich-content blockquote { border-left: 3px solid #06b6d4; padding-left: 0.75rem; color: #475569; font-style: italic; margin: 0.6rem 0; }
+    .rich-content-dark strong { color: #67e8f9; }
+    .rich-content-dark h1, .rich-content-dark h2, .rich-content-dark h3 { color: #ffffff; border-color: #1e293b; }
+  </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+  <!-- Reusable SVG Defs for Book Robot Mascot -->
+  <svg width="0" height="0" class="hidden">
+    <defs>
+      <linearGradient id="sbGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#22d3ee" />
+        <stop offset="55%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#818cf8" />
+      </linearGradient>
+      <linearGradient id="sbGradBook" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#2dd4bf" />
+        <stop offset="50%" stop-color="#22d3ee" />
+        <stop offset="100%" stop-color="#818cf8" />
+      </linearGradient>
+      <symbol id="studdybuddy-mascot" viewBox="0 0 120 120">
+        <line x1="32" y1="30" x2="32" y2="50" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="32" cy="26" r="5" fill="url(#sbGradMain)"/>
+        <line x1="88" y1="30" x2="88" y2="50" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="88" cy="26" r="5" fill="url(#sbGradMain)"/>
+        <polygon points="60,12 88,24 60,36 32,24" fill="url(#sbGradMain)"/>
+        <path d="M44 30 V38 C44 41 76 41 76 38 V30" fill="#0ea5e9"/>
+        <line x1="83" y1="26" x2="83" y2="41" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="27" y="51" width="7" height="18" rx="3.5" fill="#bae6fd"/>
+        <rect x="86" y="51" width="7" height="18" rx="3.5" fill="#bae6fd"/>
+        <rect x="34" y="42" width="52" height="36" rx="18" fill="#e0f2fe"/>
+        <rect x="40" y="48" width="40" height="24" rx="12" fill="#0b1533"/>
+        <circle cx="50" cy="60" r="6" fill="none" stroke="#22d3ee" stroke-width="2"/>
+        <circle cx="50" cy="60" r="3" fill="#22d3ee"/>
+        <circle cx="70" cy="60" r="6" fill="none" stroke="#22d3ee" stroke-width="2"/>
+        <circle cx="70" cy="60" r="3" fill="#22d3ee"/>
+        <path d="M56 64 Q60 68 64 64" stroke="#22d3ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M28 74 L60 82 L92 74 L90 79 L60 87 L30 79 Z" fill="#f8fafc"/>
+        <path d="M24 78 L60 87 L96 78 L91 103 L60 112 L29 103 Z" fill="url(#sbGradBook)"/>
+        <path d="M57 86 L63 86 L63 112 L57 112 Z" fill="#0284c7" opacity="0.55"/>
+        <circle cx="25" cy="91" r="5.5" fill="#e0f2fe"/>
+        <circle cx="95" cy="91" r="5.5" fill="#e0f2fe"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Main Workspace -->
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- Dark Navy Sidebar -->
+    <aside class="w-72 brand-navy text-slate-200 flex flex-col border-r border-slate-800 shrink-0">
+      <!-- Brand Header -->
+      <div class="p-4 border-b border-slate-800/80 flex items-center gap-3">
+        <svg class="w-11 h-11 shrink-0 drop-shadow"><use href="#studdybuddy-mascot"/></svg>
+        <div class="min-w-0">
+          <div class="text-lg font-extrabold tracking-tight leading-none">
+            <span class="text-white">Studdy</span><span class="text-cyan-400">Buddy</span>
+          </div>
+          <p class="text-[11px] text-cyan-200/80 font-medium mt-1 truncate">Turn the "Huh?" into "Aha!"</p>
+        </div>
+      </div>
+
+      <!-- Course Branch Header -->
+      <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Course Branches</span>
+        <button onclick="openNewCourseModal()" class="text-xs bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-2.5 py-1 rounded-md transition flex items-center gap-1">
+          <span>+ Branch</span>
+        </button>
+      </div>
+
+      <!-- Course Branch Tree -->
+      <div id="courseTree" class="flex-1 overflow-y-auto dark-scroll px-3 space-y-2 pb-4"></div>
+
+      <!-- Bottom Utility Nav -->
+      <div class="p-3 border-t border-slate-800/90 space-y-1.5 bg-slate-950/40">
+        <button onclick="switchGlobalTab('planner')" id="nav-planner" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800/80 transition">
+          <span>📅 Timetable & Reminders</span>
+          <span id="taskBadge" class="bg-slate-800 text-cyan-300 px-1.5 py-0.5 rounded text-[10px]">0</span>
+        </button>
+
+        <!-- Sign in with Google / Drive Auto-Sync Button -->
+        <button onclick="handleSidebarDriveClick()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span id="driveDot" class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+            <span id="driveLabel" class="truncate">Sign in with Google</span>
+          </span>
+          <span id="driveStatusTag" class="text-[10px] text-cyan-300 shrink-0">Drive Sync</span>
+        </button>
+
+        <!-- Gemini API Key Button -->
+        <button onclick="openApiModal()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition">
+          <span class="flex items-center gap-1.5">
+            <span id="apiDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="apiLabel">Add Gemini API Key</span>
+          </span>
+          <span class="text-[10px] text-slate-400">3.5 Lite</span>
+        </button>
+
+        <!-- 1-Click Local Backup / Restore / Reset -->
+        <div class="flex items-center justify-between px-1.5 pt-1 text-[10px] text-slate-400">
+          <div class="flex items-center gap-2">
+            <button onclick="exportVaultFile()" class="text-cyan-300 hover:underline font-semibold" title="Download backup file">⬇️ Export</button>
+            <span>•</span>
+            <label class="text-cyan-300 hover:underline font-semibold cursor-pointer" title="Restore from backup file">
+              ⬆️ Import
+              <input type="file" accept=".json,.studdybuddy" class="hidden" onchange="importVaultFile(event)" />
+            </label>
+          </div>
+          <button onclick="clearAllLocalData()" class="text-rose-400 hover:underline">Reset DB</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-slate-50">
+      <!-- Top Bar -->
+      <header class="h-14 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0">
+        <div id="breadcrumb" class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+          <span class="text-slate-400">Workspace</span>
+          <span>/</span>
+          <span class="text-slate-900">Welcome</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="headerSyncPill" onclick="handleSidebarDriveClick()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-full shadow-2xs transition">
+            <span>🔵 Sign in with Google (Auto-Save)</span>
+          </button>
+          <button onclick="openApiModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition">
+            ⚙️ API Key
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <div id="mainView" class="flex-1 overflow-y-auto custom-scroll p-6"></div>
+    </main>
+  </div>
+
+  <!-- Modal: Add Course Branch -->
+  <div id="courseModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 mb-4">
+        <svg class="w-10 h-10"><use href="#studdybuddy-mascot"/></svg>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Create Course / Subject Branch</h3>
+          <p class="text-xs text-slate-500">Each branch isolates chapters, notes, flashcards, quizzes & past papers.</p>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Course Code (used for Past Year Paper lookup)</label>
+          <input id="inputCourseCode" type="text" placeholder="e.g. CS301, PHY204, BIO101" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500 uppercase" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Course / Subject Name</label>
+          <input id="inputCourseName" type="text" placeholder="e.g. Data Structures & Algorithms" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500" />
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeModal('courseModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+        <button onclick="createCourseBranch()" class="px-4 py-2 text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg">Create Branch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Google Drive Sync -->
+  <div id="driveModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 mb-3">
+        <svg class="w-11 h-11"><use href="#studdybuddy-mascot"/></svg>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Google Drive Auto-Save</h3>
+          <p class="text-xs text-slate-500">Sign in with Google to auto-save your study vault across devices.</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed mb-3">
+        StuddyBuddy saves a private <strong>StuddyBuddy_Vault.json</strong> file directly in your personal Google Drive so your chapters, notes, flashcards, and progress stay synced everywhere.
+      </p>
+
+      <div id="clientIdConfigWrap" class="mb-3">
+        <label class="block text-[11px] font-bold text-slate-700 mb-1">Google OAuth 2.0 Web Client ID</label>
+        <input id="inputDriveClientId" type="text" placeholder="1234567890-abc...apps.googleusercontent.com" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500" />
+        <p class="text-[10px] text-slate-400 mt-1">
+          Requires a free Web Client ID from <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="text-cyan-600 font-semibold hover:underline">Google Cloud Console</a> with your GitHub Pages domain (`https://yourusername.github.io`) in Authorized JavaScript Origins.
+        </p>
+      </div>
+
+      <div id="driveModalStatus" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 mb-4">
+        Status: <strong>Not signed in</strong>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button onclick="connectGoogleDrive()" class="px-4 py-2 text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg shadow-xs">
+            🔵 Sign in with Google
+          </button>
+          <button id="btnManualSync" onclick="manualDriveSync()" class="hidden px-3 py-2 text-xs font-semibold bg-slate-900 text-cyan-300 hover:bg-slate-800 rounded-lg">
+            ↻ Sync Now
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <button id="btnDisconnectDrive" onclick="disconnectGoogleDrive()" class="hidden px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-lg">Sign Out</button>
+          <button onclick="closeModal('driveModal')" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: BYOK Gemini API Key -->
+  <div id="apiModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 mb-3">
+        <svg class="w-11 h-11"><use href="#studdybuddy-mascot"/></svg>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Connect Gemini 3.5 Flash-Lite</h3>
+          <p class="text-xs text-slate-500">Turn the "Huh?" into "Aha!" — stored only in your browser.</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed mb-3">
+        StuddyBuddy uses <strong>gemini-3.5-flash-lite</strong> to visually scan every PDF page (diagrams, tables, formulas & text) and search past-year papers by course code. Enter your Google Gemini API key below (<code>localStorage</code> only; never sent to third-party servers).
+      </p>
+      <input id="inputApiKey" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500 mb-2" />
+      <div class="flex items-center justify-between text-[11px] text-slate-500 mb-5">
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-cyan-600 font-semibold hover:underline">Get a free Gemini API key →</a>
+        <button onclick="clearApiKey()" class="text-rose-500 hover:underline">Remove Key</button>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('apiModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Close</button>
+        <button onclick="saveApiKey()" class="px-4 py-2 text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg">Save Key Locally</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Full Page Image Inspector -->
+  <div id="pageZoomModal" class="fixed inset-0 bg-slate-950/80 hidden items-center justify-center z-50 p-4" onclick="closeModal('pageZoomModal')">
+    <div class="max-w-4xl max-h-[92vh] bg-white rounded-xl overflow-hidden shadow-2xl flex flex-col" onclick="event.stopPropagation()">
+      <div class="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between text-xs font-semibold">
+        <span id="zoomCaption">Page Preview</span>
+        <button onclick="closeModal('pageZoomModal')" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded">✕ Close</button>
+      </div>
+      <div class="overflow-auto p-4 bg-slate-200 flex justify-center">
+        <img id="zoomImage" src="" alt="Scanned Page" class="max-w-full h-auto shadow-lg rounded" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Active Gemini Model Constant (Gemini 3.5 Flash-Lite)
+    const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+
+    // Paste your Google OAuth 2.0 Web Client ID below so users can sign in with 1 click without pasting anything:
+    const DEFAULT_GOOGLE_CLIENT_ID = '';
+
+    // =========================================================
+    // RICH MARKDOWN + LATEX MATH RENDERER (Marked + KaTeX)
+    // =========================================================
+    function formatRichText(rawText) {
+      const source = String(rawText || '');
+      const mathBlocks = [];
+      const protectedText = source
+        .replace(/\$\$([\s\S]+?)\$\$/g, (_, eq) => {
+          const id = mathBlocks.push({ display: true, eq }) - 1;
+          return `@@MATH_BLOCK_${id}@@`;
+        })
+        .replace(/\$([^\n$]+?)\$/g, (_, eq) => {
+          const id = mathBlocks.push({ display: false, eq }) - 1;
+          return `@@MATH_INLINE_${id}@@`;
+        });
+
+      let html = window.marked ? marked.parse(protectedText, { breaks: true }) : escapeHtml(protectedText);
+
+      html = html
+        .replace(/@@MATH_BLOCK_(\d+)@@/g, (_, idx) => `$$${mathBlocks[idx].eq}$$`)
+        .replace(/@@MATH_INLINE_(\d+)@@/g, (_, idx) => `$${mathBlocks[idx].eq}$`);
+
+      const temp = document.createElement('div');
+      temp.innerHTML = html;
+
+      if (window.renderMathInElement) {
+        renderMathInElement(temp, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+      return temp.innerHTML;
+    }
+
+    // =========================================================
+    // 1. LOCAL INDEXEDDB + GOOGLE DRIVE CLOUD SYNC ENGINE
+    // =========================================================
+    const DB_NAME = 'StuddyBuddyLocalDB';
+    const DB_VERSION = 1;
+    const DRIVE_VAULT_FILENAME = 'StuddyBuddy_Vault.json';
+    let db = null;
+
+    let driveAuth = {
+      accessToken: null,
+      expiresAt: 0,
+      fileId: null,
+      lastSynced: null,
+      syncing: false
+    };
+    let driveSyncTimer = null;
+
+    let appState = {
+      courses: [],
+      tasks: [],
+      activeCourseId: null,
+      activeSubTab: 'chapters',
+      globalTab: null,
+      tutorLevel: 'standard',
+      updatedAt: 0
+    };
+
+    function initDB() {
+      return new Promise((resolve) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains('state')) {
+            database.createObjectStore('state', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          loadStateFromDB().then(resolve);
+        };
+        req.onerror = () => resolve();
+      });
+    }
+
+    function loadStateFromDB() {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction('state', 'readonly');
+        const store = tx.objectStore('state');
+        const req = store.get('main');
+        req.onsuccess = () => {
+          if (req.result && req.result.data) {
+            appState = { ...appState, ...req.result.data };
+          }
+          resolve();
+        };
+        req.onerror = () => resolve();
+      });
+    }
+
+    function saveStateToDB(skipCloudSync = false) {
+      appState.updatedAt = Date.now();
+      if (db) {
+        const tx = db.transaction('state', 'readwrite');
+        tx.objectStore('state').put({ id: 'main', data: appState });
+      }
+      if (!skipCloudSync && driveAuth.accessToken && Date.now() < driveAuth.expiresAt) {
+        clearTimeout(driveSyncTimer);
+        updateDriveIndicator('Syncing...');
+        driveSyncTimer = setTimeout(() => {
+          pushVaultToDrive();
+        }, 1200);
+      }
+    }
+
+    // --- Google Drive API Helpers ---
+    function getDriveClientId() {
+      return DEFAULT_GOOGLE_CLIENT_ID || localStorage.getItem('studdybuddy_gdrive_client_id') || '';
+    }
+
+    function handleSidebarDriveClick() {
+      const clientId = getDriveClientId();
+      // If Client ID is already pre-configured and user is not signed in yet, launch Google Sign-In directly!
+      if (clientId && (!driveAuth.accessToken || Date.now() >= driveAuth.expiresAt)) {
+        connectGoogleDrive(clientId);
+      } else {
+        openDriveModal();
+      }
+    }
+
+    function openDriveModal() {
+      const inputEl = document.getElementById('inputDriveClientId');
+      const wrapEl = document.getElementById('clientIdConfigWrap');
+      if (DEFAULT_GOOGLE_CLIENT_ID) {
+        wrapEl.classList.add('hidden');
+      } else {
+        wrapEl.classList.remove('hidden');
+        inputEl.value = getDriveClientId();
+      }
+      updateDriveModalUI();
+      document.getElementById('driveModal').classList.remove('hidden');
+      document.getElementById('driveModal').classList.add('flex');
+    }
+
+    function updateDriveModalUI() {
+      const statusBox = document.getElementById('driveModalStatus');
+      const btnManual = document.getElementById('btnManualSync');
+      const btnDisc = document.getElementById('btnDisconnectDrive');
+      if (!statusBox) return;
+
+      if (driveAuth.accessToken && Date.now() < driveAuth.expiresAt) {
+        statusBox.innerHTML = `<span class="text-emerald-700 font-bold">✅ Signed in & Auto-Saving to Google Drive</span><br><span class="text-[11px] text-slate-500">Vault File: <code>${DRIVE_VAULT_FILENAME}</code> • Last synced: ${driveAuth.lastSynced || 'Just now'}</span>`;
+        btnManual.classList.remove('hidden');
+        btnDisc.classList.remove('hidden');
+      } else {
+        statusBox.innerHTML = `Status: <strong>Not signed in</strong> (saving locally to IndexedDB)`;
+        btnManual.classList.add('hidden');
+        btnDisc.classList.add('hidden');
+      }
+    }
+
+    function updateDriveIndicator(customTag = null) {
+      const dot = document.getElementById('driveDot');
+      const label = document.getElementById('driveLabel');
+      const tag = document.getElementById('driveStatusTag');
+      const pill = document.getElementById('headerSyncPill');
+      const isSignedIn = driveAuth.accessToken && Date.now() < driveAuth.expiresAt;
+
+      if (isSignedIn) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+        label.textContent = 'Google Drive Auto-Save';
+        tag.textContent = customTag || 'Active';
+        if (pill) {
+          pill.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full transition';
+          pill.textContent = customTag === 'Syncing...' ? '☁️ Auto-saving to Drive...' : '✅ Auto-saved to Google Drive';
+        }
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-cyan-400 shrink-0';
+        label.textContent = 'Sign in with Google';
+        tag.textContent = 'Drive Sync';
+        if (pill) {
+          pill.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-full shadow-2xs transition';
+          pill.textContent = '🔵 Sign in with Google (Auto-Save)';
+        }
+      }
+    }
+
+    function connectGoogleDrive(overrideClientId = null) {
+      const inputVal = document.getElementById('inputDriveClientId')?.value.trim();
+      const clientId = overrideClientId || DEFAULT_GOOGLE_CLIENT_ID || inputVal;
+      if (!clientId) {
+        openDriveModal();
+        return alert('Please enter your Google OAuth 2.0 Web Client ID first.');
+      }
+      if (!DEFAULT_GOOGLE_CLIENT_ID && inputVal) {
+        localStorage.setItem('studdybuddy_gdrive_client_id', inputVal);
+      }
+
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        return alert('Google Sign-In library is still loading. Please try again in a second.');
+      }
+
+      const tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: 'https://www.googleapis.com/auth/drive.file',
+        callback: async (tokenResponse) => {
+          if (tokenResponse.error) {
+            alert('Google Sign-In failed: ' + tokenResponse.error);
+            return;
+          }
+          driveAuth.accessToken = tokenResponse.access_token;
+          driveAuth.expiresAt = Date.now() + ((tokenResponse.expires_in || 3500) * 1000);
+          closeModal('driveModal');
+          updateDriveIndicator('Syncing...');
+          await syncWithGoogleDrive();
+        }
+      });
+
+      tokenClient.requestAccessToken({ prompt: '' });
+    }
+
+    function disconnectGoogleDrive() {
+      driveAuth = { accessToken: null, expiresAt: 0, fileId: null, lastSynced: null, syncing: false };
+      updateDriveIndicator();
+      updateDriveModalUI();
+    }
+
+    async function manualDriveSync() {
+      if (!driveAuth.accessToken || Date.now() >= driveAuth.expiresAt) return connectGoogleDrive();
+      await syncWithGoogleDrive();
+    }
+
+    async function syncWithGoogleDrive() {
+      if (!driveAuth.accessToken || driveAuth.syncing) return;
+      driveAuth.syncing = true;
+      updateDriveIndicator('Syncing...');
+
+      try {
+        const q = encodeURIComponent(`name='${DRIVE_VAULT_FILENAME}' and trashed=false`);
+        const listRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)`, {
+          headers: { Authorization: `Bearer ${driveAuth.accessToken}` }
+        });
+        if (!listRes.ok) throw new Error('Unable to access Google Drive files.');
+        const listData = await listRes.json();
+        const existingFile = listData.files?.[0];
+
+        if (existingFile) {
+          driveAuth.fileId = existingFile.id;
+          const fileRes = await fetch(`https://www.googleapis.com/drive/v3/files/${existingFile.id}?alt=media`, {
+            headers: { Authorization: `Bearer ${driveAuth.accessToken}` }
+          });
+          if (fileRes.ok) {
+            const remoteData = await fileRes.json();
+            const localHasData = appState.courses.length > 0 || appState.tasks.length > 0;
+            const remoteHasData = (remoteData.courses?.length > 0) || (remoteData.tasks?.length > 0);
+
+            if (remoteHasData && (!localHasData || (remoteData.updatedAt || 0) > (appState.updatedAt || 0))) {
+              appState = { ...appState, ...remoteData };
+              saveStateToDB(true);
+              renderAll();
+            } else {
+              await pushVaultToDrive();
+            }
+          }
+        } else {
+          await pushVaultToDrive();
+        }
+
+        driveAuth.lastSynced = new Date().toLocaleTimeString();
+        updateDriveIndicator('Active');
+        updateDriveModalUI();
+      } catch (err) {
+        console.error(err);
+        alert('Google Drive Sync error: ' + err.message);
+        updateDriveIndicator('Error');
+      } finally {
+        driveAuth.syncing = false;
+      }
+    }
+
+    async function pushVaultToDrive() {
+      if (!driveAuth.accessToken) return;
+      try {
+        const metadata = {
+          name: DRIVE_VAULT_FILENAME,
+          mimeType: 'application/json'
+        };
+        const boundary = 'studdybuddy_boundary_999';
+        const body =
+          `--${boundary}\r\n` +
+          `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+          `${JSON.stringify(metadata)}\r\n` +
+          `--${boundary}\r\n` +
+          `Content-Type: application/json\r\n\r\n` +
+          `${JSON.stringify(appState)}\r\n` +
+          `--${boundary}--`;
+
+        const url = driveAuth.fileId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${driveAuth.fileId}?uploadType=multipart`
+          : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+
+        const res = await fetch(url, {
+          method: driveAuth.fileId ? 'PATCH' : 'POST',
+          headers: {
+            Authorization: `Bearer ${driveAuth.accessToken}`,
+            'Content-Type': `multipart/related; boundary=${boundary}`
+          },
+          body
+        });
+
+        if (res.ok) {
+          const saved = await res.json();
+          driveAuth.fileId = saved.id;
+          driveAuth.lastSynced = new Date().toLocaleTimeString();
+          updateDriveIndicator('Active');
+          updateDriveModalUI();
+        }
+      } catch (err) {
+        console.error('Drive push failed:', err);
+        updateDriveIndicator('Offline');
+      }
+    }
+
+    // --- 1-Click Manual File Export & Import ---
+    function exportVaultFile() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `StuddyBuddy_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function importVaultFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.courses)) {
+            throw new Error('Invalid StuddyBuddy backup file.');
+          }
+          appState = { ...appState, ...imported };
+          saveStateToDB();
+          renderAll();
+          alert(`✅ Restored ${appState.courses.length} course(s) successfully!`);
+        } catch (err) {
+          alert('Import failed: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    async function clearAllLocalData() {
+      if (!confirm('Delete all locally stored courses, scanned PDF pages, flashcards, and notes from this browser?')) return;
+      appState = { courses: [], tasks: [], activeCourseId: null, activeSubTab: 'chapters', globalTab: null, tutorLevel: 'standard', updatedAt: Date.now() };
+      saveStateToDB(true);
+      renderAll();
+    }
+
+    // =========================================================
+    // 2. API KEY MANAGEMENT (BYOK in localStorage)
+    // =========================================================
+    function getApiKey() {
+      return localStorage.getItem('studdybuddy_gemini_key') || '';
+    }
+
+    function updateApiIndicator() {
+      const key = getApiKey();
+      const dot = document.getElementById('apiDot');
+      const label = document.getElementById('apiLabel');
+      if (key) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = 'Gemini 3.5 Lite Active';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'Add Gemini API Key';
+      }
+    }
+
+    function openApiModal() {
+      document.getElementById('inputApiKey').value = getApiKey();
+      document.getElementById('apiModal').classList.remove('hidden');
+      document.getElementById('apiModal').classList.add('flex');
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('inputApiKey').value.trim();
+      if (val) localStorage.setItem('studdybuddy_gemini_key', val);
+      updateApiIndicator();
+      closeModal('apiModal');
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem('studdybuddy_gemini_key');
+      document.getElementById('inputApiKey').value = '';
+      updateApiIndicator();
+    }
+
+    function openNewCourseModal() {
+      document.getElementById('inputCourseCode').value = '';
+      document.getElementById('inputCourseName').value = '';
+      document.getElementById('courseModal').classList.remove('hidden');
+      document.getElementById('courseModal').classList.add('flex');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.getElementById(id).classList.remove('flex');
+    }
+
+    // =========================================================
+    // 3. MULTIMODAL GEMINI 3.5 FLASH-LITE ENGINE
+    // =========================================================
+    async function callGeminiMultimodal({ prompt, pageImages = [], useSearch = false, jsonMode = false }) {
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        openApiModal();
+        throw new Error('Please add your Google Gemini API key first.');
+      }
+
+      const parts = [{ text: prompt }];
+      pageImages.slice(0, 12).forEach((p) => {
+        const base64Data = p.dataUrl.split(',')[1];
+        parts.push({ text: `[Chapter ${p.chapterNum} - Page ${p.pageNum} Visual Scan]` });
+        parts.push({
+          inlineData: {
+            mimeType: 'image/jpeg',
+            data: base64Data
+          }
+        });
+      });
+
+      const body = {
+        contents: [{ role: 'user', parts }]
+      };
+
+      if (useSearch) {
+        body.tools = [{ googleSearch: {} }];
+      }
+      if (jsonMode && !useSearch) {
+        body.generationConfig = { responseMimeType: 'application/json' };
+      }
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || 'Gemini API request failed.');
+      }
+
+      const candidate = data.candidates?.[0];
+      const text = candidate?.content?.parts?.map(p => p.text || '').join('\n') || '';
+      const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+      const sources = chunks
+        .filter(c => c.web?.uri)
+        .map(c => ({ title: c.web.title || c.web.uri, uri: c.web.uri }));
+
+      return { text, sources };
+    }
+
+    // =========================================================
+    // 4. COURSE BRANCH & PAGE-BY-PAGE PDF VISUAL SCANNER
+    // =========================================================
+    function createCourseBranch() {
+      const code = document.getElementById('inputCourseCode').value.trim().toUpperCase();
+      const name = document.getElementById('inputCourseName').value.trim();
+      if (!code || !name) return alert('Please enter both a Course Code and Course Name.');
+
+      const newCourse = {
+        id: 'course_' + Date.now(),
+        code,
+        name,
+        chapters: [],
+        notes: {},
+        flashcards: {},
+        quizzes: {},
+        pastPapers: [],
+        chat: []
+      };
+
+      appState.courses.push(newCourse);
+      appState.activeCourseId = newCourse.id;
+      appState.activeSubTab = 'chapters';
+      appState.globalTab = null;
+      saveStateToDB();
+      closeModal('courseModal');
+      renderAll();
+    }
+
+    function selectCourseTab(courseId, subTab) {
+      appState.activeCourseId = courseId;
+      appState.activeSubTab = subTab;
+      appState.globalTab = null;
+      saveStateToDB();
+      renderAll();
+    }
+
+    function switchGlobalTab(tab) {
+      appState.globalTab = tab;
+      renderAll();
+    }
+
+    function getActiveCourse() {
+      return appState.courses.find(c => c.id === appState.activeCourseId) || null;
+    }
+
+    async function handlePdfUpload(event) {
+      const file = event.target.files[0];
+      const course = getActiveCourse();
+      if (!file || !course) return;
+
+      const statusEl = document.getElementById('scanStatus');
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.innerHTML = `<span class="animate-pulse font-semibold text-cyan-700">🔍 Rendering PDF pages visually (diagrams, tables & text)...</span>`;
+      }
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const totalPages = Math.min(pdf.numPages, 25);
+        const scannedPages = [];
+
+        for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="font-semibold text-cyan-700">📸 Scanning page ${pageNum} of ${totalPages} (capturing charts, tables & words)...</span>`;
+          }
+          const page = await pdf.getPage(pageNum);
+          const viewport = page.getViewport({ scale: 1.35 });
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          scannedPages.push({ pageNum, dataUrl });
+        }
+
+        const chapterNum = course.chapters.length + 1;
+        const chapterTitle = file.name.replace(/\.pdf$/i, '');
+        course.chapters.push({
+          id: 'chap_' + Date.now(),
+          number: chapterNum,
+          title: chapterTitle,
+          fileName: file.name,
+          pages: scannedPages,
+          uploadedAt: new Date().toLocaleDateString()
+        });
+
+        saveStateToDB();
+        renderAll();
+      } catch (err) {
+        alert('Error scanning PDF: ' + err.message);
+        if (statusEl) statusEl.classList.add('hidden');
+      }
+    }
+
+    function getAllCoursePageImages(course, chapterId = 'all') {
+      const imgs = [];
+      course.chapters.forEach(ch => {
+        if (chapterId === 'all' || ch.id === chapterId) {
+          ch.pages.forEach(p => {
+            imgs.push({ chapterNum: ch.number, pageNum: p.pageNum, dataUrl: p.dataUrl });
+          });
+        }
+      });
+      return imgs;
+    }
+
+    function zoomPage(dataUrl, caption) {
+      document.getElementById('zoomImage').src = dataUrl;
+      document.getElementById('zoomCaption').textContent = caption;
+      document.getElementById('pageZoomModal').classList.remove('hidden');
+      document.getElementById('pageZoomModal').classList.add('flex');
+    }
+
+    // =========================================================
+    // 5. RENDER SIDEBAR TREE & BREADCRUMB
+    // =========================================================
+    function renderSidebar() {
+      const tree = document.getElementById('courseTree');
+      document.getElementById('taskBadge').textContent = appState.tasks.filter(t => !t.done).length;
+
+      if (appState.courses.length === 0) {
+        tree.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center space-y-2 mt-2">
+            <p class="text-xs text-slate-300 font-semibold">No courses yet</p>
+            <p class="text-[11px] text-slate-400">Create a course branch or sign in with Google to load your saved courses.</p>
+            <button onclick="openNewCourseModal()" class="mt-1 w-full py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-lg transition">+ Create First Course</button>
+          </div>
+        `;
+        return;
+      }
+
+      const subTabs = [
+        { id: 'chapters', icon: '📄', label: 'Chapters & Visual Scan' },
+        { id: 'tutor', icon: '🤖', label: 'Visual AI Tutor' },
+        { id: 'notes', icon: '📝', label: 'Chapter Notes' },
+        { id: 'flashcards', icon: '🗂️', label: '3D Flashcards' },
+        { id: 'quiz', icon: '🎯', label: 'Adaptive Quiz' },
+        { id: 'pastpapers', icon: '🏛️', label: 'Topical Past Year Papers' }
+      ];
+
+      tree.innerHTML = appState.courses.map(course => {
+        const isActiveCourse = !appState.globalTab && course.id === appState.activeCourseId;
+        return `
+          <div class="rounded-xl border ${isActiveCourse ? 'border-cyan-500/50 bg-slate-900/90' : 'border-slate-800/80 bg-slate-900/40'} overflow-hidden">
+            <button onclick="selectCourseTab('${course.id}', 'chapters')" class="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-slate-800/60 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">${course.code}</span>
+                  <span class="text-[10px] text-slate-400">${course.chapters.length} ch</span>
+                </div>
+                <div class="text-xs font-bold text-white truncate mt-1">${course.name}</div>
+              </div>
+              <span class="text-slate-400 text-xs">${isActiveCourse ? '▾' : '▸'}</span>
+            </button>
+            ${isActiveCourse ? `
+              <div class="px-2 pb-2 pt-1 space-y-0.5 border-t border-slate-800/80">
+                ${subTabs.map(st => {
+                  const active = appState.activeSubTab === st.id;
+                  return `
+                    <button onclick="selectCourseTab('${course.id}', '${st.id}')" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${active ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-300 hover:bg-slate-800'}">
+                      <span>${st.icon}</span>
+                      <span class="truncate">${st.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBreadcrumb() {
+      const bc = document.getElementById('breadcrumb');
+      if (appState.globalTab === 'planner') {
+        bc.innerHTML = `<span class="text-slate-400">StuddyBuddy</span> <span>/</span> <span class="text-slate-900">Study Timetable & Progress Tracker</span>`;
+        return;
+      }
+      const course = getActiveCourse();
+      if (!course) {
+        bc.innerHTML = `<span class="text-slate-400">StuddyBuddy</span> <span>/</span> <span class="text-slate-900">Getting Started</span>`;
+        return;
+      }
+      const labels = {
+        chapters: 'Chapters & Visual Page Scanner',
+        tutor: 'Strict Visual AI Tutor',
+        notes: 'Chapter Notes',
+        flashcards: '3D Flashcards',
+        quiz: 'Adaptive Quiz',
+        pastpapers: 'Topical Past Year Papers'
+      };
+      bc.innerHTML = `
+        <span class="px-2 py-0.5 rounded bg-slate-900 text-cyan-400 text-xs font-bold">${course.code}</span>
+        <span class="text-slate-700 font-semibold hidden sm:inline">${course.name}</span>
+        <span class="text-slate-400">/</span>
+        <span class="text-slate-900 font-bold">${labels[appState.activeSubTab] || ''}</span>
+      `;
+    }
+
+    // =========================================================
+    // 6. MAIN VIEWS RENDERER
+    // =========================================================
+    function renderMainView() {
+      const view = document.getElementById('mainView');
+
+      if (appState.globalTab === 'planner') {
+        renderPlannerView(view);
+        return;
+      }
+
+      const course = getActiveCourse();
+      if (!course) {
+        view.innerHTML = `
+          <div class="max-w-3xl mx-auto mt-6">
+            <div class="brand-navy rounded-3xl p-8 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+              <div class="flex flex-col sm:flex-row items-center gap-6">
+                <svg class="w-28 h-28 shrink-0"><use href="#studdybuddy-mascot"/></svg>
+                <div>
+                  <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold mb-2">
+                    Turn the "Huh?" into "Aha!"
+                  </div>
+                  <h1 class="text-3xl font-extrabold tracking-tight">
+                    Welcome to <span class="text-white">Studdy</span><span class="text-cyan-400">Buddy</span>
+                  </h1>
+                  <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                    Powered by <strong>Gemini 3.5 Flash-Lite</strong>. Upload course PDFs—StuddyBuddy scans every page visually (tables, diagrams, equations & text), auto-saves your study vault to <strong>Google Drive</strong>, and builds chapter notes, flashcards, quizzes, and online past-year papers by course code.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-3">
+                    <button onclick="openNewCourseModal()" class="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs rounded-xl shadow transition">
+                      + Create Your First Course Branch
+                    </button>
+                    <button onclick="handleSidebarDriveClick()" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs rounded-xl shadow transition">
+                      🔵 Sign in with Google (Auto-Save)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 mt-6">
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="text-xl mb-2">👁️</div>
+                <h3 class="font-bold text-sm text-slate-900">Full-Page Visual Scan</h3>
+                <p class="text-xs text-slate-600 mt-1">Never misses charts, circuit diagrams, tables, or handwritten formulas—every page is scanned as a high-DPI image.</p>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="text-xl mb-2">☁️</div>
+                <h3 class="font-bold text-sm text-slate-900">Google Drive Auto-Save</h3>
+                <p class="text-xs text-slate-600 mt-1">Sign in with Google once and StuddyBuddy automatically backs up and syncs your courses across devices.</p>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="text-xl mb-2">🏛️</div>
+                <h3 class="font-bold text-sm text-slate-900">Course-Code Past Papers</h3>
+                <p class="text-xs text-slate-600 mt-1">Searches online using your course code to compile topical past-year exam questions aligned with your chapters.</p>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      switch (appState.activeSubTab) {
+        case 'chapters': renderChaptersView(view, course); break;
+        case 'tutor': renderTutorView(view, course); break;
+        case 'notes': renderNotesView(view, course); break;
+        case 'flashcards': renderFlashcardsView(view, course); break;
+        case 'quiz': renderQuizView(view, course); break;
+        case 'pastpapers': renderPastPapersView(view, course); break;
+      }
+    }
+
+    // --- VIEW A: CHAPTERS & VISUAL SCANNER ---
+    function renderChaptersView(view, course) {
+      view.innerHTML = `
+        <div class="max-w-5xl mx-auto space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">${course.code}: ${course.name}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Upload chapter PDFs below. Every page is rendered visually so diagrams, tables, and text stay intact.</p>
+            </div>
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl shadow-xs transition shrink-0">
+              <span>📤 Upload Chapter PDF</span>
+              <input type="file" accept="application/pdf" class="hidden" onchange="handlePdfUpload(event)" />
+            </label>
+          </div>
+
+          <div id="scanStatus" class="hidden p-4 rounded-xl bg-cyan-50 border border-cyan-200 text-xs"></div>
+
+          ${course.chapters.length === 0 ? `
+            <div class="bg-white rounded-2xl border-2 border-dashed border-slate-300 p-12 text-center">
+              <svg class="w-16 h-16 mx-auto mb-3"><use href="#studdybuddy-mascot"/></svg>
+              <h3 class="text-base font-bold text-slate-800">No chapters uploaded in ${course.code} yet</h3>
+              <p class="text-xs text-slate-500 max-w-md mx-auto mt-1">Upload Chapter 1 PDF to begin. StuddyBuddy will scan each page visually and unlock your AI Tutor, Chapter Notes, Flashcards, and Quizzes.</p>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${course.chapters.map(ch => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div>
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-600">Chapter ${ch.number}</span>
+                      <h3 class="text-base font-bold text-slate-900">${ch.title}</h3>
+                      <p class="text-[11px] text-slate-400">${ch.pages.length} pages visually scanned • Saved (${ch.uploadedAt})</p>
+                    </div>
+                    <div class="flex gap-2">
+                      <button onclick="selectCourseTab('${course.id}', 'tutor')" class="px-3 py-1.5 text-xs font-semibold bg-slate-900 text-cyan-300 rounded-lg hover:bg-slate-800">Ask Visual Tutor</button>
+                      <button onclick="selectCourseTab('${course.id}', 'notes')" class="px-3 py-1.5 text-xs font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200 rounded-lg hover:bg-cyan-100">Notes</button>
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <p class="text-[11px] font-semibold text-slate-500 mb-2">Scanned Page Thumbnails (Click any page to inspect full visual scan):</p>
+                    <div class="flex gap-3 overflow-x-auto pb-2 custom-scroll">
+                      ${ch.pages.map(p => `
+                        <div onclick="zoomPage('${p.dataUrl}', 'Chapter ${ch.number} — Page ${p.pageNum}')" class="cursor-pointer shrink-0 group">
+                          <img src="${p.dataUrl}" class="w-24 h-32 object-cover rounded-lg border border-slate-300 group-hover:border-cyan-500 transition shadow-xs" />
+                          <div class="text-[10px] text-center font-semibold text-slate-600 mt-1">Page ${p.pageNum}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- VIEW B: STRICT VISUAL AI TUTOR ---
+    function renderTutorView(view, course) {
+      if (course.chapters.length === 0) {
+        view.innerHTML = emptyChapterGuard(course, 'Visual AI Tutor');
+        return;
+      }
+      view.innerHTML = `
+        <div class="max-w-4xl mx-auto h-full flex flex-col bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="px-5 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-8 h-8"><use href="#studdybuddy-mascot"/></svg>
+              <div>
+                <div class="text-xs font-bold text-cyan-300">Strict Course-Material Visual Tutor (${course.code})</div>
+                <div class="text-[11px] text-slate-300">Reads diagrams, tables & text directly from your ${course.chapters.length} uploaded chapter(s).</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="text-slate-400 text-[11px]">Depth:</span>
+              <select id="tutorDepth" onchange="appState.tutorLevel=this.value" class="bg-slate-800 text-white text-xs px-2 py-1 rounded border border-slate-700">
+                <option value="simple" ${appState.tutorLevel==='simple'?'selected':''}>ELI5 / Simple</option>
+                <option value="standard" ${appState.tutorLevel==='standard'?'selected':''}>Standard</option>
+                <option value="exam" ${appState.tutorLevel==='exam'?'selected':''}>Exam Deep-Dive</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="flex-1 overflow-y-auto p-5 space-y-4 custom-scroll bg-slate-50/60">
+            ${course.chat.length === 0 ? `
+              <div class="text-center py-10 max-w-md mx-auto">
+                <svg class="w-14 h-14 mx-auto mb-2"><use href="#studdybuddy-mascot"/></svg>
+                <p class="text-sm font-bold text-slate-800">Turn the "Huh?" into "Aha!"</p>
+                <p class="text-xs text-slate-500 mt-1">Ask about any diagram, table, formula, or paragraph in your uploaded ${course.code} PDFs. I will cite exact Chapter & Page numbers and refuse un-uploaded topics.</p>
+              </div>
+            ` : course.chat.map(m => `
+              <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[84%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${m.role === 'user' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'bg-white border border-slate-200 text-slate-800 shadow-xs rich-content'}">${m.role === 'user' ? escapeHtml(m.text) : formatRichText(m.text)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <form onsubmit="sendTutorMessage(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+            <input id="tutorInput" type="text" placeholder="Ask about a diagram, table, or concept in ${course.code}..." class="flex-1 px-3.5 py-2.5 text-xs border border-slate-300 rounded-xl focus:outline-none focus:border-cyan-500" required />
+            <button id="tutorSendBtn" type="submit" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 font-bold text-xs rounded-xl transition">Send</button>
+          </form>
+        </div>
+      `;
+      const box = document.getElementById('chatMessages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendTutorMessage(e) {
+      e.preventDefault();
+      const course = getActiveCourse();
+      const input = document.getElementById('tutorInput');
+      const btn = document.getElementById('tutorSendBtn');
+      const question = input.value.trim();
+      if (!question || !course) return;
+
+      course.chat.push({ role: 'user', text: question });
+      input.value = '';
+      btn.disabled = true;
+      btn.textContent = 'Scanning...';
+      renderTutorView(document.getElementById('mainView'), course);
+
+      try {
+        const pageImages = getAllCoursePageImages(course);
+        const depthInstruction = {
+          simple: 'Explain in super simple, intuitive language with everyday analogies based strictly on the scanned pages.',
+          standard: 'Explain clearly at a university/high-school study level, referencing visual diagrams, tables, and text from the pages.',
+          exam: 'Provide an in-depth, exam-ready explanation including exact definitions, table values, diagram labels, and step-by-step derivations shown on the pages.'
+        }[appState.tutorLevel];
+
+        const prompt = `You are StuddyBuddy, a strict visual AI tutor for course ${course.code} (${course.name}).
+RULE 1: Answer ONLY using information visible in the attached scanned PDF page images (including diagrams, charts, tables, equations, and text).
+RULE 2: Always cite the exact Chapter and Page number (e.g., [Chapter 1, Page 3]).
+RULE 3: If the student's question is NOT covered in the uploaded pages, reply strictly: "This topic is not covered in your uploaded chapters for ${course.code} yet. Please upload the relevant chapter PDF first!"
+RULE 4: ${depthInstruction}
+RULE 5: Format math equations cleanly with $...$ for inline math and $$...$$ for display equations.
+
+Student Question: ${question}`;
+
+        const { text } = await callGeminiMultimodal({ prompt, pageImages });
+        course.chat.push({ role: 'ai', text });
+        saveStateToDB();
+      } catch (err) {
+        course.chat.push({ role: 'ai', text: '⚠️ ' + err.message });
+      } finally {
+        renderTutorView(document.getElementById('mainView'), course);
+      }
+    }
+
+    // --- VIEW C: CHAPTER NOTES ---
+    function renderNotesView(view, course) {
+      if (course.chapters.length === 0) {
+        view.innerHTML = emptyChapterGuard(course, 'Chapter Notes');
+        return;
+      }
+      const selectedChapId = course.chapters[course.chapters.length - 1].id;
+      view.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Visual Chapter Notes & Diagram Summaries</h2>
+              <p class="text-xs text-slate-500">Synthesizes key takeaways, tables, formulas, and labeled figures from each scanned page.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="notesChapSelect" onchange="renderSelectedNoteContent()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 font-semibold">
+                ${course.chapters.map(ch => `<option value="${ch.id}" ${ch.id===selectedChapId?'selected':''}>Chapter ${ch.number}: ${ch.title}</option>`).join('')}
+              </select>
+              <button id="genNotesBtn" onclick="generateChapterNotes()" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-lg">✨ Generate Notes</button>
+            </div>
+          </div>
+          <div id="notesOutput" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs text-xs leading-relaxed"></div>
+        </div>
+      `;
+      renderSelectedNoteContent();
+    }
+
+    function renderSelectedNoteContent() {
+      const course = getActiveCourse();
+      const chapId = document.getElementById('notesChapSelect')?.value;
+      const out = document.getElementById('notesOutput');
+      if (!course || !chapId || !out) return;
+      const content = course.notes[chapId];
+      out.innerHTML = content
+        ? `<div class="rich-content text-slate-800">${formatRichText(content)}</div>`
+        : `<div class="text-center py-10 text-slate-400">No notes generated for this chapter yet. Click <strong>✨ Generate Notes</strong> above to scan all pages visually.</div>`;
+    }
+
+    async function generateChapterNotes() {
+      const course = getActiveCourse();
+      const chapId = document.getElementById('notesChapSelect').value;
+      const btn = document.getElementById('genNotesBtn');
+      const out = document.getElementById('notesOutput');
+      btn.disabled = true;
+      btn.textContent = 'Scanning Pages...';
+      out.innerHTML = `<div class="text-cyan-700 font-semibold animate-pulse">👁️ Inspecting every diagram, table, and paragraph in this chapter...</div>`;
+
+      try {
+        const pageImages = getAllCoursePageImages(course, chapId);
+        const prompt = `Create comprehensive, well-structured revision notes strictly from these scanned pages of ${course.code} (${course.name}).
+Include:
+1. Core Concepts & Definitions (with Page citations)
+2. Breakdown of All Diagrams, Charts & Visual Figures shown on the pages
+3. Key Tables, Formulas & Data Summaries (use clean $...$ for inline formulas and $$...$$ for display equations)
+4. Quick "Aha!" Exam Tips based solely on this chapter.`;
+        const { text } = await callGeminiMultimodal({ prompt, pageImages });
+        course.notes[chapId] = text;
+        saveStateToDB();
+        renderSelectedNoteContent();
+      } catch (err) {
+        out.innerHTML = `<div class="text-rose-600 font-semibold">⚠️ ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Generate Notes';
+      }
+    }
+
+    // --- VIEW D: 3D FLASHCARDS ---
+    function renderFlashcardsView(view, course) {
+      if (course.chapters.length === 0) {
+        view.innerHTML = emptyChapterGuard(course, '3D Flashcards');
+        return;
+      }
+      const selectedChapId = course.chapters[course.chapters.length - 1].id;
+      view.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Interactive 3D Flashcards</h2>
+              <p class="text-xs text-slate-500">Click any card to flip between question/diagram prompt and visual page answer.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="fcChapSelect" onchange="renderSelectedFlashcards()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 font-semibold">
+                ${course.chapters.map(ch => `<option value="${ch.id}" ${ch.id===selectedChapId?'selected':''}>Chapter ${ch.number}: ${ch.title}</option>`).join('')}
+              </select>
+              <button id="genFcBtn" onclick="generateFlashcards()" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-lg">✨ Generate Cards</button>
+            </div>
+          </div>
+          <div id="fcGrid" class="grid sm:grid-cols-2 gap-4"></div>
+        </div>
+      `;
+      renderSelectedFlashcards();
+    }
+
+    function renderSelectedFlashcards() {
+      const course = getActiveCourse();
+      const chapId = document.getElementById('fcChapSelect')?.value;
+      const grid = document.getElementById('fcGrid');
+      if (!course || !chapId || !grid) return;
+      const cards = course.flashcards[chapId] || [];
+      if (cards.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 bg-white p-10 rounded-2xl border border-slate-200 text-center text-xs text-slate-400">No flashcards generated yet for this chapter. Click <strong>✨ Generate Cards</strong>.</div>`;
+        return;
+      }
+      grid.innerHTML = cards.map((c, idx) => `
+        <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="h-52 perspective-1000 cursor-pointer">
+          <div class="card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+            <div class="absolute inset-0 backface-hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between overflow-y-auto">
+              <span class="text-[10px] font-bold uppercase text-cyan-600">Card ${idx + 1} • Question (Click to Flip)</span>
+              <div class="text-sm font-bold text-slate-900 rich-content">${formatRichText(c.q)}</div>
+              <span class="text-[10px] text-slate-400">Tap to reveal answer</span>
+            </div>
+            <div class="absolute inset-0 backface-hidden rotate-y-180 brand-navy text-white rounded-2xl p-5 shadow-md flex flex-col justify-between overflow-y-auto">
+              <span class="text-[10px] font-bold uppercase text-cyan-400">Answer & Page Citation</span>
+              <div class="text-xs leading-relaxed text-slate-100 rich-content rich-content-dark">${formatRichText(c.a)}</div>
+              <span class="text-[10px] text-cyan-300">Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function generateFlashcards() {
+      const course = getActiveCourse();
+      const chapId = document.getElementById('fcChapSelect').value;
+      const btn = document.getElementById('genFcBtn');
+      const grid = document.getElementById('fcGrid');
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+      grid.innerHTML = `<div class="col-span-2 bg-white p-8 rounded-2xl text-center text-xs font-semibold text-cyan-700 animate-pulse">Creating active-recall flashcards from visual diagrams, tables & text...</div>`;
+
+      try {
+        const pageImages = getAllCoursePageImages(course, chapId);
+        const prompt = `Based strictly on these scanned pages of ${course.code}, generate 6 high-yield study flashcards covering definitions, tables, and visual diagrams.
+Return ONLY a valid JSON array of objects with exact keys "q" and "a" (include Chapter & Page citation in "a"). Example: [{"q":"...","a":"..."}]`;
+        const { text } = await callGeminiMultimodal({ prompt, pageImages, jsonMode: true });
+        const parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
+        course.flashcards[chapId] = parsed;
+        saveStateToDB();
+        renderSelectedFlashcards();
+      } catch (err) {
+        grid.innerHTML = `<div class="col-span-2 bg-white p-6 rounded-2xl text-rose-600 text-xs font-semibold">⚠️ ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Generate Cards';
+      }
+    }
+
+    // --- VIEW E: ADAPTIVE QUIZ ---
+    function renderQuizView(view, course) {
+      if (course.chapters.length === 0) {
+        view.innerHTML = emptyChapterGuard(course, 'Adaptive Quiz');
+        return;
+      }
+      const selectedChapId = course.chapters[course.chapters.length - 1].id;
+      view.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Chapter & Diagram Comprehension Quiz</h2>
+              <p class="text-xs text-slate-500">Tests conceptual understanding, table reading, and visual figures from your PDF.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="quizChapSelect" onchange="renderSelectedQuiz()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 font-semibold">
+                ${course.chapters.map(ch => `<option value="${ch.id}" ${ch.id===selectedChapId?'selected':''}>Chapter ${ch.number}: ${ch.title}</option>`).join('')}
+              </select>
+              <button id="genQuizBtn" onclick="generateQuiz()" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-lg">✨ Generate Quiz</button>
+            </div>
+          </div>
+          <div id="quizContainer" class="space-y-4"></div>
+        </div>
+      `;
+      renderSelectedQuiz();
+    }
+
+    function renderSelectedQuiz() {
+      const course = getActiveCourse();
+      const chapId = document.getElementById('quizChapSelect')?.value;
+      const box = document.getElementById('quizContainer');
+      if (!course || !chapId || !box) return;
+      const questions = course.quizzes[chapId] || [];
+      if (questions.length === 0) {
+        box.innerHTML = `<div class="bg-white p-10 rounded-2xl border border-slate-200 text-center text-xs text-slate-400">No quiz generated yet for this chapter. Click <strong>✨ Generate Quiz</strong>.</div>`;
+        return;
+      }
+      box.innerHTML = questions.map((item, qIdx) => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+          <div class="text-xs font-extrabold text-slate-900 rich-content">Q${qIdx + 1}. ${formatRichText(item.question)}</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            ${item.options.map((opt, oIdx) => `
+              <button onclick="checkQuizAnswer(this, ${qIdx}, ${oIdx}, ${item.answerIndex})" class="text-left p-3 rounded-xl border border-slate-200 hover:border-cyan-500 text-xs font-medium transition">
+                ${String.fromCharCode(65 + oIdx)}. ${formatRichText(opt)}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quizExp_${qIdx}" class="hidden p-3 rounded-xl bg-cyan-50 border border-cyan-200 text-xs text-slate-700 rich-content">
+            <strong>Explanation & Citation:</strong> ${formatRichText(item.explanation)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuizAnswer(btn, qIdx, chosen, correct) {
+      const parent = btn.parentElement;
+      Array.from(parent.children).forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === correct) b.classList.add('bg-emerald-100', 'border-emerald-500', 'font-bold');
+        else if (idx === chosen) b.classList.add('bg-rose-100', 'border-rose-500');
+      });
+      document.getElementById(`quizExp_${qIdx}`).classList.remove('hidden');
+    }
+
+    async function generateQuiz() {
+      const course = getActiveCourse();
+      const chapId = document.getElementById('quizChapSelect').value;
+      const btn = document.getElementById('genQuizBtn');
+      const box = document.getElementById('quizContainer');
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+      box.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-xs font-semibold text-cyan-700 animate-pulse">Building multiple-choice questions from your scanned chapter pages...</div>`;
+
+      try {
+        const pageImages = getAllCoursePageImages(course, chapId);
+        const prompt = `Create 5 multiple-choice quiz questions based strictly on these scanned PDF pages for ${course.code} (${course.name}), including questions referencing tables or diagrams shown.
+Return ONLY valid JSON array of objects with exact keys:
+"question" (string), "options" (array of 4 strings), "answerIndex" (number 0-3), "explanation" (string with exact Chapter & Page citation).`;
+        const { text } = await callGeminiMultimodal({ prompt, pageImages, jsonMode: true });
+        const parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
+        course.quizzes[chapId] = parsed;
+        saveStateToDB();
+        renderSelectedQuiz();
+      } catch (err) {
+        box.innerHTML = `<div class="bg-white p-6 rounded-2xl text-rose-600 text-xs font-semibold">⚠️ ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Generate Quiz';
+      }
+    }
+
+    // --- VIEW F: TOPICAL PAST YEAR PAPERS (ONLINE COURSE CODE SEARCH) ---
+    function renderPastPapersView(view, course) {
+      view.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-600">Live Online Course-Code Search</span>
+                <h2 class="text-lg font-extrabold text-slate-900">Topical Past Year Papers — ${course.code}</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Searches online for real past-year exam questions matching <strong>${course.code}</strong> and aligns them to your uploaded chapter topics.</p>
+              </div>
+            </div>
+            <form onsubmit="searchPastYearPapers(event)" class="flex flex-col sm:flex-row gap-2">
+              <input id="pypTopicInput" type="text" placeholder="Enter topic or university (e.g. 'Binary Trees', 'Midterm 2023-2025', or leave blank for all uploaded chapters)..." class="flex-1 px-3.5 py-2.5 text-xs border border-slate-300 rounded-xl focus:outline-none focus:border-cyan-500" />
+              <button id="pypSearchBtn" type="submit" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 font-bold text-xs rounded-xl shrink-0 transition">
+                🔎 Find Past Year Papers (${course.code})
+              </button>
+            </form>
+          </div>
+
+          <div id="pypResults" class="space-y-4">
+            ${course.pastPapers.length === 0 ? `
+              <div class="bg-white p-10 rounded-2xl border border-slate-200 text-center text-xs text-slate-400">
+                Click <strong>🔎 Find Past Year Papers (${course.code})</strong> above to search online exam repositories and compile topical questions with worked solutions.
+              </div>
+            ` : course.pastPapers.map(pp => `
+              <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span class="text-xs font-extrabold text-slate-900">🏛️ ${escapeHtml(pp.query)}</span>
+                  <span class="text-[10px] text-slate-400">${pp.createdAt}</span>
+                </div>
+                <div class="text-xs text-slate-800 leading-relaxed rich-content">${formatRichText(pp.content)}</div>
+                ${pp.sources && pp.sources.length > 0 ? `
+                  <div class="pt-3 border-t border-slate-100">
+                    <div class="text-[10px] font-bold uppercase text-slate-500 mb-1.5">Online Sources Grounded:</div>
+                    <div class="flex flex-wrap gap-2">
+                      ${pp.sources.map(s => `<a href="${s.uri}" target="_blank" class="text-[11px] bg-slate-100 hover:bg-cyan-50 text-cyan-700 px-2.5 py-1 rounded-md border border-slate-200 truncate max-w-xs">${escapeHtml(s.title)} ↗</a>`).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    async function searchPastYearPapers(e) {
+      e.preventDefault();
+      const course = getActiveCourse();
+      if (!course) return;
+      const topic = document.getElementById('pypTopicInput').value.trim();
+      const btn = document.getElementById('pypSearchBtn');
+      const resultsBox = document.getElementById('pypResults');
+
+      btn.disabled = true;
+      btn.textContent = 'Searching Online...';
+      resultsBox.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-xs font-semibold text-cyan-700 animate-pulse">🌐 Searching Google for "${course.code}" past-year exam papers and matching against your uploaded chapters...</div>` + resultsBox.innerHTML;
+
+      try {
+        const chapterNames = course.chapters.map(c => `Chapter ${c.number}: ${c.title}`).join(', ');
+        const pageImages = getAllCoursePageImages(course).slice(0, 6);
+        const searchFocus = topic || (chapterNames || course.name);
+
+        const prompt = `Search online for real past-year university/college exam papers and topical exam questions for Course Code "${course.code}" (${course.name}), focusing on: "${searchFocus}".
+Also inspect the attached scanned course pages (${chapterNames || 'no chapters uploaded yet'}) so the topical past-year paper set matches the exact syllabus scope and notation taught in this course.
+
+Produce a structured **Topical Past Year Paper (${course.code})** containing:
+1. Exam Paper References found online for ${course.code} (year/semester/institution if available)
+2. 4 to 5 Topical Exam Questions (with mark allocations like [5 marks])
+3. Complete Step-by-Step Marking Scheme / Model Solutions (use clean $...$ and $$...$$ for math formulas).`;
+
+        const { text, sources } = await callGeminiMultimodal({ prompt, pageImages, useSearch: true });
+        course.pastPapers.unshift({
+          id: 'pyp_' + Date.now(),
+          query: `${course.code} — ${searchFocus}`,
+          content: text,
+          sources,
+          createdAt: new Date().toLocaleDateString()
+        });
+        saveStateToDB();
+        renderPastPapersView(document.getElementById('mainView'), course);
+      } catch (err) {
+        alert('Past Year Paper search error: ' + err.message);
+        renderPastPapersView(document.getElementById('mainView'), course);
+      }
+    }
+
+    // --- VIEW G: TIMETABLE & PROGRESS TRACKER ---
+    function renderPlannerView(view) {
+      const total = appState.tasks.length;
+      const completed = appState.tasks.filter(t => t.done).length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      view.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">Study Timetable & Progress Tracker</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Track homework deadlines and weekly revision blocks across all course branches.</p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-extrabold text-cyan-700">${completed} / ${total} Completed (${pct}%)</span>
+                <div class="w-40 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+                  <div class="h-full bg-cyan-500 transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+            <form onsubmit="addStudyTask(event)" class="grid sm:grid-cols-4 gap-2 mt-4">
+              <input id="taskCourse" type="text" placeholder="Course Code (e.g. CS301)" class="px-3 py-2 text-xs border border-slate-300 rounded-lg uppercase" required />
+              <input id="taskTitle" type="text" placeholder="Assignment / Revision Topic" class="px-3 py-2 text-xs border border-slate-300 rounded-lg sm:col-span-2" required />
+              <button type="submit" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-lg">+ Add Reminder</button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
+            ${appState.tasks.length === 0 ? `
+              <div class="p-10 text-center text-xs text-slate-400">No assignments or timetable blocks added yet.</div>
+            ` : appState.tasks.map(t => `
+              <div class="p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="w-4 h-4 accent-cyan-500" />
+                  <div>
+                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900 text-cyan-400 mr-1.5">${escapeHtml(t.courseCode)}</span>
+                    <span class="text-xs font-semibold ${t.done ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(t.title)}</span>
+                  </div>
+                </div>
+                <button onclick="deleteTask('${t.id}')" class="text-xs text-rose-500 hover:underline">Delete</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addStudyTask(e) {
+      e.preventDefault();
+      const courseCode = document.getElementById('taskCourse').value.trim().toUpperCase();
+      const title = document.getElementById('taskTitle').value.trim();
+      appState.tasks.unshift({ id: 'task_' + Date.now(), courseCode, title, done: false });
+      saveStateToDB();
+      renderAll();
+    }
+
+    function toggleTask(id) {
+      const t = appState.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveStateToDB();
+      renderAll();
+    }
+
+    function deleteTask(id) {
+      appState.tasks = appState.tasks.filter(x => x.id !== id);
+      saveStateToDB();
+      renderAll();
+    }
+
+    // Helpers
+    function emptyChapterGuard(course, featureName) {
+      return `
+        <div class="max-w-lg mx-auto mt-12 bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-xs">
+          <svg class="w-16 h-16 mx-auto mb-3"><use href="#studdybuddy-mascot"/></svg>
+          <h3 class="text-base font-extrabold text-slate-900">Upload a Chapter First</h3>
+          <p class="text-xs text-slate-500 mt-1"><strong>${featureName}</strong> works strictly from your uploaded PDF page scans in <strong>${course.code}</strong>.</p>
+          <button onclick="selectCourseTab('${course.id}', 'chapters')" class="mt-4 px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl">Go to Chapters & Upload PDF</button>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      updateApiIndicator();
+      updateDriveIndicator();
+      renderSidebar();
+      renderBreadcrumb();
+      renderMainView();
+    }
+
+    // Boot Application
+    initDB().then(() => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>

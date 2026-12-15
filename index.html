@@ -1535,34 +1535,52 @@ Return ONLY valid JSON array of objects with exact keys:
       const resultsBox = document.getElementById('pypResults');
 
       btn.disabled = true;
-      btn.textContent = 'Searching Online...';
-      resultsBox.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-xs font-semibold text-cyan-700 animate-pulse">🌐 Searching Google for "${course.code}" past-year exam papers and matching against your uploaded chapters...</div>` + resultsBox.innerHTML;
+      btn.textContent = 'Generating Paper...';
+      resultsBox.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-xs font-semibold text-cyan-700 animate-pulse">🔎 Compiling topical past-year exam questions for "${course.code}"...</div>` + resultsBox.innerHTML;
 
       try {
         const chapterNames = course.chapters.map(c => `Chapter ${c.number}: ${c.title}`).join(', ');
         const pageImages = getAllCoursePageImages(course).slice(0, 6);
         const searchFocus = topic || (chapterNames || course.name);
 
-        const prompt = `Search online for real past-year university/college exam papers and topical exam questions for Course Code "${course.code}" (${course.name}), focusing on: "${searchFocus}".
-Also inspect the attached scanned course pages (${chapterNames || 'no chapters uploaded yet'}) so the topical past-year paper set matches the exact syllabus scope and notation taught in this course.
+        const basePrompt = `Create a realistic, university-level **Topical Past Year Exam Paper (${course.code} — ${course.name})**, focusing on: "${searchFocus}".
+Inspect the attached scanned course pages (${chapterNames || 'no chapters uploaded yet'}) so the questions match the exact syllabus scope, difficulty, and notation taught in this course.
 
-Produce a structured **Topical Past Year Paper (${course.code})** containing:
-1. Exam Paper References found online for ${course.code} (year/semester/institution if available)
-2. 4 to 5 Topical Exam Questions (with mark allocations like [5 marks])
-3. Complete Step-by-Step Marking Scheme / Model Solutions (use clean $...$ and $$...$$ for math formulas).`;
+Include:
+1. Paper Header & Syllabus Coverage for ${course.code}
+2. 5 Topical Past-Year Style Exam Questions (with mark allocations like [5 marks])
+3. Complete Step-by-Step Marking Scheme & Model Solutions (use clean $...$ and $$...$$ for math formulas).`;
 
-        const { text, sources } = await callGeminiMultimodal({ prompt, pageImages, useSearch: true });
+        let result;
+        try {
+          result = await callGeminiMultimodal({
+            prompt: `Search online for real past-year exam papers for "${course.code}" (${course.name}) and ${basePrompt}`,
+            pageImages,
+            useSearch: true
+          });
+        } catch (searchErr) {
+          if (String(searchErr.message).toLowerCase().includes('quota')) {
+            result = await callGeminiMultimodal({
+              prompt: basePrompt,
+              pageImages,
+              useSearch: false
+            });
+          } else {
+            throw searchErr;
+          }
+        }
+
         course.pastPapers.unshift({
           id: 'pyp_' + Date.now(),
           query: `${course.code} — ${searchFocus}`,
-          content: text,
-          sources,
+          content: result.text,
+          sources: result.sources || [],
           createdAt: new Date().toLocaleDateString()
         });
         saveStateToDB();
         renderPastPapersView(document.getElementById('mainView'), course);
       } catch (err) {
-        alert('Past Year Paper search error: ' + err.message);
+        alert('Past Year Paper error: ' + err.message);
         renderPastPapersView(document.getElementById('mainView'), course);
       }
     }

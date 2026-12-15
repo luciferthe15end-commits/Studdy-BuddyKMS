@@ -119,25 +119,25 @@
           <span id="taskBadge" class="bg-slate-800 text-cyan-300 px-1.5 py-0.5 rounded text-[10px]">0</span>
         </button>
 
-        <!-- Sign in with Google / Drive Auto-Sync Button -->
+        <!-- Unified Sign in with Google (Drive Auto-Save + Gemini 3.5 AI) -->
         <button onclick="handleSidebarDriveClick()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition">
           <span class="flex items-center gap-1.5 min-w-0">
-            <span id="driveDot" class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+            <span id="driveDot" class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
             <span id="driveLabel" class="truncate">Sign in with Google</span>
           </span>
-          <span id="driveStatusTag" class="text-[10px] text-cyan-300 shrink-0">Drive Sync</span>
+          <span id="driveStatusTag" class="text-[10px] text-cyan-300 shrink-0">Drive + AI</span>
         </button>
 
-        <!-- Gemini API Key Button -->
+        <!-- Optional Fallback Gemini API Key Button -->
         <button onclick="openApiModal()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700/80 transition">
           <span class="flex items-center gap-1.5">
             <span id="apiDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="apiLabel">Add Gemini API Key</span>
+            <span id="apiLabel">Gemini 3.5 Lite Status</span>
           </span>
           <span class="text-[10px] text-slate-400">3.5 Lite</span>
         </button>
 
-        <!-- 1-Click Local Backup / Restore / Reset -->
+        <!-- 1-Click Local Backup / Restore / Privacy & Terms -->
         <div class="flex items-center justify-between px-1.5 pt-1 text-[10px] text-slate-400">
           <div class="flex items-center gap-2">
             <button onclick="exportVaultFile()" class="text-cyan-300 hover:underline font-semibold" title="Download backup file">⬇️ Export</button>
@@ -148,6 +148,12 @@
             </label>
           </div>
           <button onclick="clearAllLocalData()" class="text-rose-400 hover:underline">Reset DB</button>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 pt-1 text-[10px] text-slate-400 border-t border-slate-800/60">
+          <a href="privacy.html" target="_blank" class="hover:text-cyan-300 underline">Privacy Policy</a>
+          <span>•</span>
+          <a href="terms.html" target="_blank" class="hover:text-cyan-300 underline">Terms of Service</a>
         </div>
       </div>
     </aside>
@@ -163,7 +169,7 @@
         </div>
         <div class="flex items-center gap-2.5">
           <button id="headerSyncPill" onclick="handleSidebarDriveClick()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-full shadow-2xs transition">
-            <span>🔵 Sign in with Google (Auto-Save)</span>
+            <span>🔵 Sign in with Google (Auto-Save + AI)</span>
           </button>
           <button onclick="openApiModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition">
             ⚙️ API Key
@@ -203,27 +209,30 @@
     </div>
   </div>
 
-  <!-- Modal: Google Drive Sync -->
+  <!-- Modal: Google Account & Drive Auto-Save -->
   <div id="driveModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center gap-3 mb-3">
         <svg class="w-11 h-11"><use href="#studdybuddy-mascot"/></svg>
         <div>
-          <h3 class="text-lg font-bold text-slate-900">Google Drive Auto-Save</h3>
-          <p class="text-xs text-slate-500">Sign in with Google to auto-save your study vault across devices.</p>
+          <h3 class="text-lg font-bold text-slate-900">Google Account & Drive Auto-Save</h3>
+          <p class="text-xs text-slate-500">Connects both Google Drive backup and Gemini 3.5 AI in one click.</p>
         </div>
       </div>
 
       <p class="text-xs text-slate-600 leading-relaxed mb-3">
-        StuddyBuddy saves a private <strong>StuddyBuddy_Vault.json</strong> file directly in your personal Google Drive so your chapters, notes, flashcards, and progress stay synced everywhere.
+        Signing in with Google automatically saves <strong>StuddyBuddy_Vault.json</strong> (including all courses, scanned pages, and past tutor conversations) to your personal Google Drive and unlocks Gemini 3.5 Flash-Lite without needing a manual API key.
       </p>
 
-      <div id="clientIdConfigWrap" class="mb-3">
-        <label class="block text-[11px] font-bold text-slate-700 mb-1">Google OAuth 2.0 Web Client ID</label>
-        <input id="inputDriveClientId" type="text" placeholder="1234567890-abc...apps.googleusercontent.com" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500" />
-        <p class="text-[10px] text-slate-400 mt-1">
-          Requires a free Web Client ID from <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="text-cyan-600 font-semibold hover:underline">Google Cloud Console</a> with your GitHub Pages domain (`https://yourusername.github.io`) in Authorized JavaScript Origins.
-        </p>
+      <div id="clientIdConfigWrap" class="space-y-2 mb-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Google OAuth 2.0 Web Client ID</label>
+          <input id="inputDriveClientId" type="text" placeholder="1234567890-abc...apps.googleusercontent.com" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Google Cloud Project ID</label>
+          <input id="inputCloudProjectId" type="text" placeholder="studdybuddy-481209" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500" />
+        </div>
       </div>
 
       <div id="driveModalStatus" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 mb-4">
@@ -247,20 +256,20 @@
     </div>
   </div>
 
-  <!-- Modal: BYOK Gemini API Key -->
+  <!-- Modal: Optional BYOK Gemini API Key -->
   <div id="apiModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center gap-3 mb-3">
         <svg class="w-11 h-11"><use href="#studdybuddy-mascot"/></svg>
         <div>
-          <h3 class="text-lg font-bold text-slate-900">Connect Gemini 3.5 Flash-Lite</h3>
-          <p class="text-xs text-slate-500">Turn the "Huh?" into "Aha!" — stored only in your browser.</p>
+          <h3 class="text-lg font-bold text-slate-900">Gemini 3.5 Flash-Lite Connection</h3>
+          <p class="text-xs text-slate-500">Automatically active when signed in with Google.</p>
         </div>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed mb-3">
-        StuddyBuddy uses <strong>gemini-3.5-flash-lite</strong> to visually scan every PDF page (diagrams, tables, formulas & text) and search past-year papers by course code. Enter your Google Gemini API key below (<code>localStorage</code> only; never sent to third-party servers).
+        If you are signed in via <strong>Sign in with Google</strong>, Gemini 3.5 Flash-Lite works automatically without an API key. Alternatively, you can paste a personal Gemini API key below for offline/guest mode:
       </p>
-      <input id="inputApiKey" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500 mb-2" />
+      <input id="inputApiKey" type="password" placeholder="AIzaSy... (Optional if signed in with Google)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500 mb-2" />
       <div class="flex items-center justify-between text-[11px] text-slate-500 mb-5">
         <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-cyan-600 font-semibold hover:underline">Get a free Gemini API key →</a>
         <button onclick="clearApiKey()" class="text-rose-500 hover:underline">Remove Key</button>
@@ -286,16 +295,15 @@
   </div>
 
   <script>
-    // Configure PDF.js worker
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    // Active Gemini Model Constant (Gemini 3.5 Flash-Lite)
     const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
-    // Paste your Google OAuth 2.0 Web Client ID below so users can sign in with 1 click without pasting anything:
+    // Paste your Google OAuth 2.0 Web Client ID and Google Cloud Project ID below:
     const DEFAULT_GOOGLE_CLIENT_ID = '162538105149-8diuu1mcki8ltd2apd5bd7dah5v447lc.apps.googleusercontent.com';
+    const GOOGLE_PROJECT_ID = 'tensile-pier-517214-q3';
 
     // =========================================================
     // RICH MARKDOWN + LATEX MATH RENDERER (Marked + KaTeX)
@@ -402,7 +410,7 @@
         const tx = db.transaction('state', 'readwrite');
         tx.objectStore('state').put({ id: 'main', data: appState });
       }
-      if (!skipCloudSync && driveAuth.accessToken && Date.now() < driveAuth.expiresAt) {
+      if (!skipCloudSync && isGoogleSignedIn()) {
         clearTimeout(driveSyncTimer);
         updateDriveIndicator('Syncing...');
         driveSyncTimer = setTimeout(() => {
@@ -411,15 +419,27 @@
       }
     }
 
-    // --- Google Drive API Helpers ---
-    function getDriveClientId() {
-      return DEFAULT_GOOGLE_CLIENT_ID || localStorage.getItem('studdybuddy_gdrive_client_id') || '';
+    function isGoogleSignedIn() {
+      return Boolean(driveAuth.accessToken && Date.now() < driveAuth.expiresAt);
+    }
+
+    function getConfiguredClientId() {
+      if (DEFAULT_GOOGLE_CLIENT_ID && !DEFAULT_GOOGLE_CLIENT_ID.startsWith('PASTE_')) {
+        return DEFAULT_GOOGLE_CLIENT_ID;
+      }
+      return localStorage.getItem('studdybuddy_gdrive_client_id') || '';
+    }
+
+    function getConfiguredProjectId() {
+      if (GOOGLE_PROJECT_ID && !GOOGLE_PROJECT_ID.startsWith('PASTE_')) {
+        return GOOGLE_PROJECT_ID;
+      }
+      return localStorage.getItem('studdybuddy_gcloud_project_id') || '';
     }
 
     function handleSidebarDriveClick() {
-      const clientId = getDriveClientId();
-      // If Client ID is already pre-configured and user is not signed in yet, launch Google Sign-In directly!
-      if (clientId && (!driveAuth.accessToken || Date.now() >= driveAuth.expiresAt)) {
+      const clientId = getConfiguredClientId();
+      if (clientId && !isGoogleSignedIn()) {
         connectGoogleDrive(clientId);
       } else {
         openDriveModal();
@@ -427,13 +447,13 @@
     }
 
     function openDriveModal() {
-      const inputEl = document.getElementById('inputDriveClientId');
       const wrapEl = document.getElementById('clientIdConfigWrap');
-      if (DEFAULT_GOOGLE_CLIENT_ID) {
+      if (DEFAULT_GOOGLE_CLIENT_ID && !DEFAULT_GOOGLE_CLIENT_ID.startsWith('PASTE_')) {
         wrapEl.classList.add('hidden');
       } else {
         wrapEl.classList.remove('hidden');
-        inputEl.value = getDriveClientId();
+        document.getElementById('inputDriveClientId').value = getConfiguredClientId();
+        document.getElementById('inputCloudProjectId').value = getConfiguredProjectId();
       }
       updateDriveModalUI();
       document.getElementById('driveModal').classList.remove('hidden');
@@ -446,8 +466,8 @@
       const btnDisc = document.getElementById('btnDisconnectDrive');
       if (!statusBox) return;
 
-      if (driveAuth.accessToken && Date.now() < driveAuth.expiresAt) {
-        statusBox.innerHTML = `<span class="text-emerald-700 font-bold">✅ Signed in & Auto-Saving to Google Drive</span><br><span class="text-[11px] text-slate-500">Vault File: <code>${DRIVE_VAULT_FILENAME}</code> • Last synced: ${driveAuth.lastSynced || 'Just now'}</span>`;
+      if (isGoogleSignedIn()) {
+        statusBox.innerHTML = `<span class="text-emerald-700 font-bold">✅ Signed in (Drive Auto-Save + Gemini 3.5 Active)</span><br><span class="text-[11px] text-slate-500">Vault File: <code>${DRIVE_VAULT_FILENAME}</code> • Last synced: ${driveAuth.lastSynced || 'Just now'}</span>`;
         btnManual.classList.remove('hidden');
         btnDisc.classList.remove('hidden');
       } else {
@@ -462,9 +482,8 @@
       const label = document.getElementById('driveLabel');
       const tag = document.getElementById('driveStatusTag');
       const pill = document.getElementById('headerSyncPill');
-      const isSignedIn = driveAuth.accessToken && Date.now() < driveAuth.expiresAt;
 
-      if (isSignedIn) {
+      if (isGoogleSignedIn()) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
         label.textContent = 'Google Drive Auto-Save';
         tag.textContent = customTag || 'Active';
@@ -475,24 +494,26 @@
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-cyan-400 shrink-0';
         label.textContent = 'Sign in with Google';
-        tag.textContent = 'Drive Sync';
+        tag.textContent = 'Drive + AI';
         if (pill) {
           pill.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-full shadow-2xs transition';
-          pill.textContent = '🔵 Sign in with Google (Auto-Save)';
+          pill.textContent = '🔵 Sign in with Google (Auto-Save + AI)';
         }
       }
+      updateApiIndicator();
     }
 
     function connectGoogleDrive(overrideClientId = null) {
-      const inputVal = document.getElementById('inputDriveClientId')?.value.trim();
-      const clientId = overrideClientId || DEFAULT_GOOGLE_CLIENT_ID || inputVal;
+      const inputClient = document.getElementById('inputDriveClientId')?.value.trim();
+      const inputProject = document.getElementById('inputCloudProjectId')?.value.trim();
+      const clientId = overrideClientId || getConfiguredClientId() || inputClient;
+
       if (!clientId) {
         openDriveModal();
         return alert('Please enter your Google OAuth 2.0 Web Client ID first.');
       }
-      if (!DEFAULT_GOOGLE_CLIENT_ID && inputVal) {
-        localStorage.setItem('studdybuddy_gdrive_client_id', inputVal);
-      }
+      if (inputClient) localStorage.setItem('studdybuddy_gdrive_client_id', inputClient);
+      if (inputProject) localStorage.setItem('studdybuddy_gcloud_project_id', inputProject);
 
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
         return alert('Google Sign-In library is still loading. Please try again in a second.');
@@ -500,7 +521,7 @@
 
       const tokenClient = google.accounts.oauth2.initTokenClient({
         client_id: clientId,
-        scope: 'https://www.googleapis.com/auth/drive.file',
+        scope: 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/generative-language.retriever',
         callback: async (tokenResponse) => {
           if (tokenResponse.error) {
             alert('Google Sign-In failed: ' + tokenResponse.error);
@@ -524,12 +545,12 @@
     }
 
     async function manualDriveSync() {
-      if (!driveAuth.accessToken || Date.now() >= driveAuth.expiresAt) return connectGoogleDrive();
+      if (!isGoogleSignedIn()) return connectGoogleDrive();
       await syncWithGoogleDrive();
     }
 
     async function syncWithGoogleDrive() {
-      if (!driveAuth.accessToken || driveAuth.syncing) return;
+      if (!isGoogleSignedIn() || driveAuth.syncing) return;
       driveAuth.syncing = true;
       updateDriveIndicator('Syncing...');
 
@@ -577,7 +598,7 @@
     }
 
     async function pushVaultToDrive() {
-      if (!driveAuth.accessToken) return;
+      if (!isGoogleSignedIn()) return;
       try {
         const metadata = {
           name: DRIVE_VAULT_FILENAME,
@@ -658,7 +679,7 @@
     }
 
     // =========================================================
-    // 2. API KEY MANAGEMENT (BYOK in localStorage)
+    // 2. API KEY MANAGEMENT (OPTIONAL FALLBACK)
     // =========================================================
     function getApiKey() {
       return localStorage.getItem('studdybuddy_gemini_key') || '';
@@ -668,12 +689,16 @@
       const key = getApiKey();
       const dot = document.getElementById('apiDot');
       const label = document.getElementById('apiLabel');
-      if (key) {
+      if (!dot || !label) return;
+      if (isGoogleSignedIn()) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        label.textContent = 'Gemini 3.5 Lite Active';
+        label.textContent = 'Gemini 3.5 Lite (Google)';
+      } else if (key) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = 'Gemini 3.5 Lite (API Key)';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        label.textContent = 'Add Gemini API Key';
+        label.textContent = 'Sign in or Add API Key';
       }
     }
 
@@ -709,13 +734,15 @@
     }
 
     // =========================================================
-    // 3. MULTIMODAL GEMINI 3.5 FLASH-LITE ENGINE
+    // 3. MULTIMODAL GEMINI 3.5 FLASH-LITE ENGINE (OAUTH + BYOK)
     // =========================================================
     async function callGeminiMultimodal({ prompt, pageImages = [], useSearch = false, jsonMode = false }) {
+      const signedIn = isGoogleSignedIn();
       const apiKey = getApiKey();
-      if (!apiKey) {
-        openApiModal();
-        throw new Error('Please add your Google Gemini API key first.');
+
+      if (!signedIn && !apiKey) {
+        handleSidebarDriveClick();
+        throw new Error('Please Sign in with Google (or enter a Gemini API key) first.');
       }
 
       const parts = [{ text: prompt }];
@@ -741,9 +768,20 @@
         body.generationConfig = { responseMimeType: 'application/json' };
       }
 
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      const headers = { 'Content-Type': 'application/json' };
+      let endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+
+      if (signedIn) {
+        headers['Authorization'] = `Bearer ${driveAuth.accessToken}`;
+        const projId = getConfiguredProjectId();
+        if (projId) headers['x-goog-user-project'] = projId;
+      } else {
+        endpoint += `?key=${encodeURIComponent(apiKey)}`;
+      }
+
+      const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(body)
       });
 
@@ -890,7 +928,7 @@
         tree.innerHTML = `
           <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center space-y-2 mt-2">
             <p class="text-xs text-slate-300 font-semibold">No courses yet</p>
-            <p class="text-[11px] text-slate-400">Create a course branch or sign in with Google to load your saved courses.</p>
+            <p class="text-[11px] text-slate-400">Create a course branch or sign in with Google to load your saved courses & chat history.</p>
             <button onclick="openNewCourseModal()" class="mt-1 w-full py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-lg transition">+ Create First Course</button>
           </div>
         `;
@@ -991,14 +1029,14 @@
                     Welcome to <span class="text-white">Studdy</span><span class="text-cyan-400">Buddy</span>
                   </h1>
                   <p class="text-sm text-slate-300 mt-2 leading-relaxed">
-                    Powered by <strong>Gemini 3.5 Flash-Lite</strong>. Upload course PDFs—StuddyBuddy scans every page visually (tables, diagrams, equations & text), auto-saves your study vault to <strong>Google Drive</strong>, and builds chapter notes, flashcards, quizzes, and online past-year papers by course code.
+                    Powered by <strong>Gemini 3.5 Flash-Lite</strong>. Sign in with Google to auto-save your courses, PDF page scans, and past tutor conversations directly to your <strong>Google Drive</strong>—no API key needed.
                   </p>
                   <div class="mt-5 flex flex-wrap gap-3">
-                    <button onclick="openNewCourseModal()" class="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs rounded-xl shadow transition">
-                      + Create Your First Course Branch
+                    <button onclick="handleSidebarDriveClick()" class="px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs rounded-xl shadow transition">
+                      🔵 Sign in with Google (Auto-Save + AI)
                     </button>
-                    <button onclick="handleSidebarDriveClick()" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs rounded-xl shadow transition">
-                      🔵 Sign in with Google (Auto-Save)
+                    <button onclick="openNewCourseModal()" class="px-4 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl shadow transition">
+                      + Create Course Branch
                     </button>
                   </div>
                 </div>
@@ -1014,13 +1052,19 @@
               <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
                 <div class="text-xl mb-2">☁️</div>
                 <h3 class="font-bold text-sm text-slate-900">Google Drive Auto-Save</h3>
-                <p class="text-xs text-slate-600 mt-1">Sign in with Google once and StuddyBuddy automatically backs up and syncs your courses across devices.</p>
+                <p class="text-xs text-slate-600 mt-1">Sign in with Google once and StuddyBuddy automatically backs up and syncs your courses & past conversations across devices.</p>
               </div>
               <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
                 <div class="text-xl mb-2">🏛️</div>
                 <h3 class="font-bold text-sm text-slate-900">Course-Code Past Papers</h3>
                 <p class="text-xs text-slate-600 mt-1">Searches online using your course code to compile topical past-year exam questions aligned with your chapters.</p>
               </div>
+            </div>
+
+            <div class="text-center text-[11px] text-slate-400 mt-6">
+              <a href="privacy.html" target="_blank" class="hover:text-cyan-600 underline">Privacy Policy</a>
+              <span class="mx-2">•</span>
+              <a href="terms.html" target="_blank" class="hover:text-cyan-600 underline">Terms of Service</a>
             </div>
           </div>
         `;
@@ -1094,7 +1138,7 @@
       `;
     }
 
-    // --- VIEW B: STRICT VISUAL AI TUTOR ---
+    // --- VIEW B: STRICT VISUAL AI TUTOR (WITH SAVED HISTORY) ---
     function renderTutorView(view, course) {
       if (course.chapters.length === 0) {
         view.innerHTML = emptyChapterGuard(course, 'Visual AI Tutor');
@@ -1107,16 +1151,17 @@
               <svg class="w-8 h-8"><use href="#studdybuddy-mascot"/></svg>
               <div>
                 <div class="text-xs font-bold text-cyan-300">Strict Course-Material Visual Tutor (${course.code})</div>
-                <div class="text-[11px] text-slate-300">Reads diagrams, tables & text directly from your ${course.chapters.length} uploaded chapter(s).</div>
+                <div class="text-[11px] text-slate-300">Auto-saves conversation history to Google Drive • Reads ${course.chapters.length} chapter(s).</div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 text-xs">
+            <div class="flex items-center gap-2 text-xs">
               <span class="text-slate-400 text-[11px]">Depth:</span>
               <select id="tutorDepth" onchange="appState.tutorLevel=this.value" class="bg-slate-800 text-white text-xs px-2 py-1 rounded border border-slate-700">
                 <option value="simple" ${appState.tutorLevel==='simple'?'selected':''}>ELI5 / Simple</option>
                 <option value="standard" ${appState.tutorLevel==='standard'?'selected':''}>Standard</option>
                 <option value="exam" ${appState.tutorLevel==='exam'?'selected':''}>Exam Deep-Dive</option>
               </select>
+              ${course.chat.length > 0 ? `<button onclick="clearCourseChat('${course.id}')" class="px-2 py-1 text-[11px] bg-slate-800 hover:bg-rose-900/60 text-slate-300 rounded border border-slate-700">Clear Chat</button>` : ''}
             </div>
           </div>
 
@@ -1125,7 +1170,7 @@
               <div class="text-center py-10 max-w-md mx-auto">
                 <svg class="w-14 h-14 mx-auto mb-2"><use href="#studdybuddy-mascot"/></svg>
                 <p class="text-sm font-bold text-slate-800">Turn the "Huh?" into "Aha!"</p>
-                <p class="text-xs text-slate-500 mt-1">Ask about any diagram, table, formula, or paragraph in your uploaded ${course.code} PDFs. I will cite exact Chapter & Page numbers and refuse un-uploaded topics.</p>
+                <p class="text-xs text-slate-500 mt-1">Ask about any diagram, table, formula, or paragraph in your uploaded ${course.code} PDFs. Your conversation stays saved so you can refer back anytime.</p>
               </div>
             ` : course.chat.map(m => `
               <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
@@ -1142,6 +1187,14 @@
       `;
       const box = document.getElementById('chatMessages');
       if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function clearCourseChat(courseId) {
+      const course = appState.courses.find(c => c.id === courseId);
+      if (!course || !confirm('Clear past tutor messages for this course?')) return;
+      course.chat = [];
+      saveStateToDB();
+      renderTutorView(document.getElementById('mainView'), course);
     }
 
     async function sendTutorMessage(e) {
@@ -1166,6 +1219,8 @@
           exam: 'Provide an in-depth, exam-ready explanation including exact definitions, table values, diagram labels, and step-by-step derivations shown on the pages.'
         }[appState.tutorLevel];
 
+        const recentHistory = course.chat.slice(-6, -1).map(m => `${m.role === 'user' ? 'Student' : 'StuddyBuddy'}: ${m.text}`).join('\n');
+
         const prompt = `You are StuddyBuddy, a strict visual AI tutor for course ${course.code} (${course.name}).
 RULE 1: Answer ONLY using information visible in the attached scanned PDF page images (including diagrams, charts, tables, equations, and text).
 RULE 2: Always cite the exact Chapter and Page number (e.g., [Chapter 1, Page 3]).
@@ -1173,7 +1228,7 @@ RULE 3: If the student's question is NOT covered in the uploaded pages, reply st
 RULE 4: ${depthInstruction}
 RULE 5: Format math equations cleanly with $...$ for inline math and $$...$$ for display equations.
 
-Student Question: ${question}`;
+${recentHistory ? `Previous conversation context:\n${recentHistory}\n\n` : ''}Student Question: ${question}`;
 
         const { text } = await callGeminiMultimodal({ prompt, pageImages });
         course.chat.push({ role: 'ai', text });
